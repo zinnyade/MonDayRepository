@@ -44,7 +44,7 @@ void Deck::CreateDeck()
 			{
 				name += "‚Ì" + std::to_string(rank);
 			}
-			cards.push_back(std::make_unique<Card>(name, point));
+			cards.push_back(std::make_unique<Card>(name, point, isAce));
 		}
 	}
 	std::random_device rd;

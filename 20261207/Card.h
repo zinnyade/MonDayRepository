@@ -8,7 +8,7 @@ private:
 	bool isAce; //ÉGÅ[ÉXÇ©Ç«Ç§Ç©
 public:
 
-	Card(const std::string& name, int point, bool);
+	Card(const std::string& name, int point, bool isAce);
 	~Card();
 	
 	void Display() const;

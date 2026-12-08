@@ -5,7 +5,5 @@ class Delaer : public Player
 public:
 	bool ShouldDrawCard() const;
 
-
-
 };
 
