@@ -1,19 +1,71 @@
 #include "Deck.h"
-#include <ctime>
-#include <cstdlib>
 #include "Config.h"
-Deck::Deck()
+#include "Card.h"
+
+#include<memory>
+#include<algorithm>
+#include<random>
+#include<utility>
+void Deck::CreateDeck()
 {
-	// 乱数の初期化
-	std::srand(static_cast<unsigned int>(std::time(nullptr)));
+	for (int suit = 0; suit < Config::SUIT_COUNT; suit++)
+	{
+		for (int rank = 1; rank <= Config::CARD_COUNT_PER_SUIT; rank++)
+		{
+			std::string name = Config::SUIT_NAME[suit];
+			int point = rank;
+
+			bool isAce = false;
+
+			
+			if (rank == Config::ACE_RANK)
+			{
+				name += "のA";
+				point = Config::ACE_POINT_ONE;
+				isAce = true;
+			}
+			else if (rank >= Config::JACK_RANK)
+			{
+				if (rank == Config::JACK_RANK)
+				{
+					name += "のJ";
+				}
+				else if (rank == Config::QUEEN_RANK)
+				{
+					name += "のQ";
+				}
+				else if (rank == Config::KING_RANK)
+				{
+					name += "のK";
+				}
+				point = Config::FACE_CARD_POINT;
+			}
+			else
+			{
+				name += "の" + std::to_string(rank);
+			}
+			cards.push_back(std::make_unique<Card>(name, point));
+		}
+	}
+	std::random_device rd;
+	std::mt19937 engine(rd());
+	std::shuffle(cards.begin(), cards.end(), engine);
+
 }
 
-void Deck::shuffle()
+std::unique_ptr<Card> Deck::DrawCard()
 {
-	// 山札のシャッフル処理
-	
+	if (cards.empty())
+	{
+		return nullptr;
+	}
 
-	// ここにシャッフルの実装を追加する
+	auto card = std::move(cards.back());
+	cards.pop_back();
+	return card;
+}
 
-
+int Deck::GetCardCount()
+{
+	return static_cast<int>(cards.size());
 }

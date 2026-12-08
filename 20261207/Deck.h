@@ -1,15 +1,17 @@
 #pragma once
+#include "Card.h"
+#include <vector>
+#include <memory>
+class Card;
 class Deck
 {
 private:
+	std::vector < std::unique_ptr<Card>> cards;
 
 public:
-
-	Deck();
-
-	void shuffle();
-
-
+	void CreateDeck();
+	std::unique_ptr<Card> DrawCard();
+	int GetCardCount();
 
 };
 
