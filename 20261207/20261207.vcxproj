@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Card.h" />
+    <ClInclude Include="ChipManager.h" />
     <ClInclude Include="Config.h" />
     <ClInclude Include="Deck.h" />
     <ClInclude Include="Delaer.h" />
@@ -148,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Card.cpp" />
+    <ClCompile Include="ChipManager.cpp" />
     <ClCompile Include="Deck.cpp" />
     <ClCompile Include="Delaer.cpp" />
     <ClCompile Include="Game.cpp" />

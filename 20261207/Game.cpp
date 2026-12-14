@@ -124,7 +124,7 @@ void Game::StartGame()
 	std::cout << "=======BLACKJACK START=======\n";
 	std::cout << "=============================\n";
 
-
+	
 	deck.CreateDeck();
 	InitializeGame();
 	PlayerTurn();

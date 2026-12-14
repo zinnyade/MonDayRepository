@@ -42,6 +42,6 @@ namespace Config
 	constexpr int CHOICE_HIT = 1;
 	constexpr int CHOICE_STAND = 0;
 
-
+	constexpr int START_PLAYER_CHIP_COUNT = 20;
 
 }

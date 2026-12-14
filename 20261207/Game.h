@@ -2,12 +2,16 @@
 #include "Deck.h"
 #include "Delaer.h"
 #include "Player.h"
+#include "ChipManager.h"
 class Game
 {
 private:
 	Deck deck;
 	Delaer dealer;
 	Player player;
+	ChipManager chipManager;
+
+	int chip;
 
 	void InitializeGame();
 	void PlayerTurn();
