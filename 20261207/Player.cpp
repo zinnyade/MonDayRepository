@@ -14,30 +14,6 @@ void Player::AddCard(std::unique_ptr<Card> card)
 	hands.push_back(std::move(card));
 }
 
-int Player::GetChip()
-{
-	return chip;
-}
-
-int Player::RaiseChip()
-{
-	std::cout << "チップを賭ける枚数を決めてください。\n";
-	while (true)
-	{
-		std::cin >> raiseChip;
-		if (raiseChip > chip)
-		{
-			std::cout << "賭けられるチップの枚数は所持数よりも多く賭けることはできません。\n"
-				<< "再度入力してください。\n";
-		}
-		else
-		{
-			break;
-		}
-	}
-	return raiseChip;
-}
-
 void Player::DisplayCards() const
 {
 	std::cout << "プレイヤーの手札:" << std::endl;
