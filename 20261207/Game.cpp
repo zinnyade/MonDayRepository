@@ -124,13 +124,24 @@ void Game::StartGame()
 	std::cout << "=======BLACKJACK START=======\n";
 	std::cout << "=============================\n";
 
+	ChipManager chipManager(Config::START_PLAYER_CHIP_COUNT);
 	
-	deck.CreateDeck();
-	InitializeGame();
-	PlayerTurn();
-	if (player.GetTotalPoint() <= Config::BLACKJACK_POINT)
+	while (chipManager.GetCurrentChip() <= 0)
 	{
-		DealerTurn();
+		while (true)
+		{
+			std::cout << "チップを賭けます。チップを賭ける数を入力してください。\n";
+			std::cin >> betChip;
+			if (chipManager.BetChip(betChip)) break;
+		}
+
+		deck.CreateDeck();
+		InitializeGame();
+		PlayerTurn();
+		if (player.GetTotalPoint() <= Config::BLACKJACK_POINT)
+		{
+			DealerTurn();
+		}
+		Juge();
 	}
-	Juge();
 }

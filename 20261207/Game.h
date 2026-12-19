@@ -11,7 +11,7 @@ private:
 	Player player;
 	ChipManager chipManager;
 
-	int chip;
+	int betChip;
 
 	void InitializeGame();
 	void PlayerTurn();
